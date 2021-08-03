@@ -1,7 +1,18 @@
-### Nits:
-- Move 'Using LSTM for Entity Recognition' docs to the folder of ['Working with the Entity Recognizer'  ](https://www.mindmeld.com/docs/userguide/entity_recognizer.html)
+### Improve existing code-base
+
+- [ ] embedder_models.py
+   - Improve error messages for installing extra [bert] when using a QuestionAnswerer [Issue #348](https://github.com/cisco/mindmeld/issues/348)
+   - Create AutoEmbedderModel similar to AutoTextModel and AutoTaggerModel to resolve class name to use.
+   - Bring everything under ModelFactory (currently called AutoModel) with `model_type: {text, tagger, resolver, embedder}`
+- [ ] Get rid of sentence-transformers, code the same functionality using transformers repository
+   - BertEmbedder needs to be updated using BertContainer and remove SentenceTransformersContainer
+   - Mean pooling func can be applied in the BertEmbedder module itself once we get outputs from the bertContainerInstance
+- Docs
+  - [ ] Move 'Using LSTM for Entity Recognition' docs to the folder of ['Working with the Entity Recognizer'  ](https://www.mindmeld.com/docs/userguide/entity_recognizer.html). Rename it to hint about using tensorflow in there?
 
 ### New features:
+- Neural Models arsenal to MindMeld
+   - [x] [PR 325](https://github.com/cisco/mindmeld/pull/325) Adding deep neural networks support to MindMeld Phase-2
 - QuestionAnswerer
    - Multilingual support (we currently offer only English support)
    - Reading comprehension style answer span identification feature (for strings data fields, we currently only support text matching feature)
