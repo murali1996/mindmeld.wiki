@@ -24,7 +24,7 @@
    - Resolvers based QA supports more than one location field (identified based on input data format), but the Elasticsearch based one doesn't support!
    - Sorting based on text relevance score and the specified sort field is not done in resolver based QA. Mindmeld docs explain that its the case with Elasticsearch based QA.
 - Miscellaneous Ideas
-   - Coreference resolution? ([eg.](https://rasa.com/docs/action-server/knowledge-bases/))
+   - Coreference resolution? ([eg.1](https://github.com/huggingface/neuralcoref) [eg.2](https://rasa.com/docs/action-server/knowledge-bases/))
    - Automated dialogue state tracking
    - Dialogue-Context based nlp text classification for processing inputted query- can eliminate allow_ and disallow_nlp
 
