@@ -4,12 +4,9 @@
    - Make self._children setting consistent across NLP/DomainProcessor vs. IntentProcessor. Number of classes should be loaded from metadata when using .load() and from the training data in case of .build()
 - embedder_models.py
    - Improve error messages for installing extra [bert] when using a QuestionAnswerer [Issue #348](https://github.com/cisco/mindmeld/issues/348)
-   - Create AutoEmbedderModel similar to AutoTextModel and AutoTaggerModel to resolve class name to use.
-   - Bring everything under ModelFactory (currently called AutoModel) with `model_type: {text, tagger, resolver, embedder}`
+   - Create AutoEmbedderModel similar to AutoTextModel and AutoTaggerModel to resolve which model class name to use. Bring everything under ModelFactory (currently called AutoModel) with `model_type: {text, tagger, resolver, embedder}`
 - containers.py
-   - Get rid of sentence-transformers, code the same functionality using transformers repository
-   - BertEmbedder needs to be updated using BertContainer and remove SentenceTransformersContainer
-   - Mean pooling func can be applied in the BertEmbedder module itself once we get outputs from the bertContainerInstance
+   - Get rid of sentence-transformers, code the same functionality using transformers repository. BertEmbedder needs to be updated using BertContainer and remove SentenceTransformersContainer. Mean pooling func can be applied in the BertEmbedder module itself once we get outputs from the BertContainerInstance
 - question_answerers.py
    - Have a larger team discussion of the future of QA module should look like. Especially, given that we plan to ship Mindmeld as subpackages in future, do we want QA module to be a package in itself. In which case, `app_path` should no longer be a required argument and we should be able to dump any QA resource/data/models in a generic folder?
    - The current scenario is _all local_, meaning, all the pickled model files in native QA, embedder encodings cache in native as well as elasticsearch QA, any other data cache is all stored in an app's path. Although a single QA object can be used to query different app_namespaces as well as different indices, we still save all the dumps in the app_path, thereby necessitating app_path to be an important input argument. While this can also lead to inconsistencies when using a single QA object across blueprints and specifically, resurfaces [Issue 219](https://github.com/cisco/mindmeld/issues/219).
@@ -26,6 +23,10 @@
    - Add 'time' and 'datetime' support in QA, we currently only support 'date'
    - Resolvers based QA supports more than one location field (identified based on input data format), but the Elasticsearch based one doesn't support!
    - Sorting based on text relevance score and the specified sort field is not done in resolver based QA. Mindmeld docs explain that its the case with Elasticsearch based QA.
+- Miscellaneous Ideas
+   - Coreference resolution
+   - Automated dialogue state tracking
+   - Dialogue-Context based nlp text classification for processing inputted query- can eliminate allow_ and disallow_nlp
 
 
 
