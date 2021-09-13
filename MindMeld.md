@@ -26,7 +26,7 @@
 - Miscellaneous Ideas
    - Coreference resolution? ([eg.1](https://github.com/huggingface/neuralcoref) [eg.2](https://rasa.com/docs/action-server/knowledge-bases/))
    - Automated dialogue state tracking
-   - Dialogue-Context based nlp text classification for processing inputted query- can eliminate allow_ and disallow_nlp
+   - Dialogue-Context based nlp text classification for processing inputted query- can eliminate allow_ and disallow_nlp. Datasets: MultiWOZ
    - EntResolverClassifier vs. EntResolverMatcher; more intuitive that the former can use the dialogue context alongside BERT based models for cname classification. It is also possible we can research about adding context info to matchers itself and do some training based on some training data.
 
 
