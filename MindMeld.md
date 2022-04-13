@@ -1,4 +1,6 @@
-### Improve existing code-base
+Some notes on improving existing code-base of MindMeld
+
+### MindMeld
 
 - nlp.py
    - Make self._children setting consistent across NLP/DomainProcessor vs. IntentProcessor. Number of classes should be loaded from metadata when using .load() and from the training data in case of .build()
@@ -10,12 +12,8 @@
 - question_answerers.py
    - Have a larger team discussion of the future of QA module should look like. Especially, given that we plan to ship Mindmeld as subpackages in future, do we want QA module to be a package in itself. In which case, `app_path` should no longer be a required argument and we should be able to dump any QA resource/data/models in a generic folder?
    - The current scenario is _all local_, meaning, all the pickled model files in native QA, embedder encodings cache in native as well as elasticsearch QA, any other data cache is all stored in an app's path. Although a single QA object can be used to query different app_namespaces as well as different indices, we still save all the dumps in the app_path, thereby necessitating app_path to be an important input argument. This can also lead to inconsistencies when using a single QA object across blueprints and specifically, resurfaces [Issue 219](https://github.com/cisco/mindmeld/issues/219).
-- Docs
-  - [ ] Move 'Using LSTM for Entity Recognition' docs to the folder of ['Working with the Entity Recognizer'  ](https://www.mindmeld.com/docs/userguide/entity_recognizer.html). Rename it to hint about using tensorflow in there?
 
 ### New features:
-- Neural Models arsenal to MindMeld
-   - [ ] [PR 325](https://github.com/cisco/mindmeld/pull/325) Adding deep neural networks support to MindMeld Phase-2
 - QuestionAnswerer
    - Multilingual support (we currently offer only English support)
    - Reading comprehension style answer span identification feature (for strings data fields, we currently only support text matching feature). We can call existing classes as XxxRetriever and span identification as XxxReader classes.
